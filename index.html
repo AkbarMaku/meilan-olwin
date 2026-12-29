@@ -19,7 +19,14 @@
   <!-- File CSS Terpisah -->
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="bg-ivory text-charcoal font-sans antialiased overflow-x-hidden">
+<body class="bg-pattern text-charcoal font-sans antialiased">
+
+  <!-- ==================== 0. PRELOADER ==================== -->
+  <div id="preloader" aria-label="Memuat undangan">
+    <svg class="loader-infinity" viewBox="0 0 100 50" fill="none">
+      <path d="M25,25 C25,10 5,10 5,25 C5,40 25,40 50,25 C75,10 95,10 95,25 C95,40 75,40 50,25 C25,10 25,25 25,25 Z" />
+    </svg>
+  </div>
 
   <!-- AUDIO LATAR -->
   <audio id="bg-music" loop>
@@ -30,7 +37,7 @@
   <button
     id="music-btn"
     onclick="toggleMusic()"
-    class="hidden fixed bottom-5 right-5 z-50 w-11 h-11 rounded-full bg-rose text-ivory shadow-lg flex items-center justify-center hover:opacity-90 transition"
+    class="hidden fixed bottom-20 right-5 z-50 w-11 h-11 rounded-full bg-rose text-ivory shadow-lg flex items-center justify-center hover:opacity-90 transition"
     title="Putar / Jeda Musik"
   >
     <svg id="music-icon" class="w-5 h-5 spin-slow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -41,35 +48,25 @@
   <!-- ==================== 1. COVER / SAMPUL PEMBUKA ==================== -->
   <section
     id="cover"
-    class="fixed inset-0 z-40 min-h-[100dvh] w-full flex flex-col items-center justify-center text-center px-6 bg-gradient-to-b from-blush/80 via-ivory to-sand/90 transition-all duration-700 ease-in-out"
+    class="fixed inset-0 z-40 min-h-[100dvh] w-full flex flex-col items-center justify-center text-center px-6 bg-cover bg-center transition-all duration-700 ease-in-out overflow-hidden"
+    style="background-image: url('photo/gemini1.webp');"
   >
-    <svg class="absolute top-0 left-0 w-32 h-32 md:w-52 md:h-52 text-rose/35 pointer-events-none" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1">
-      <path d="M-10,160 C30,130 50,80 90,60 C120,45 140,20 170,-10" />
-      <path d="M35,115 C15,105 5,85 15,75 C30,80 40,95 35,115 Z" />
-      <path d="M60,85 C50,60 65,45 80,50 C80,68 72,80 60,85 Z" />
-    </svg>
-    <svg class="absolute bottom-0 right-0 w-32 h-32 md:w-52 md:h-52 text-rose/35 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1">
-      <path d="M-10,160 C30,130 50,80 90,60 C120,45 140,20 170,-10" />
-      <path d="M35,115 C15,105 5,85 15,75 C30,80 40,95 35,115 Z" />
-      <path d="M60,85 C50,60 65,45 80,50 C80,68 72,80 60,85 Z" />
-    </svg>
+    <div class="absolute inset-0 bg-white/40 backdrop-blur-[2px]"></div>
 
-    <div class="relative z-10 max-w-xl mx-auto">
-      <p class="text-[11px] md:text-xs uppercase tracking-[0.3em] text-rose mb-4">
-        The Wedding Of
-      </p>
+    <img src="photo/aset2.webp" alt="" class="float-flower absolute -top-8 -left-8 w-40 md:w-60 opacity-90 pointer-events-none" />
+    <img src="photo/aset3.webp" alt="" class="float-flower-rev absolute -bottom-10 -right-10 w-40 md:w-60 opacity-90 pointer-events-none" />
 
-      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl text-rose font-normal leading-tight">
-        Meilan <span class="italic font-normal text-3xl md:text-5xl mx-1">&amp;</span> Olwin
+    <div class="relative z-10 max-w-lg w-full mx-auto glass-card rounded-3xl p-8 sm:p-12">
+      <p class="text-[11px] md:text-xs uppercase tracking-[0.35em] text-rose mb-3">The Wedding Of</p>
+      <div class="font-serif text-5xl md:text-6xl text-rose/90 tracking-widest mb-2">M &amp; O</div>
+      <h1 class="font-serif text-4xl sm:text-5xl text-charcoal font-normal leading-tight mb-2">
+        Meilan <span class="italic font-normal text-3xl text-rose mx-1">&amp;</span> Olwin
       </h1>
+      <p class="font-serif text-base md:text-xl tracking-[0.2em] text-muted mb-8">23 . 01 . 2027</p>
 
-      <p class="font-serif text-lg md:text-2xl tracking-[0.2em] text-muted mt-4 mb-10">
-        23 . 01 . 2027
-      </p>
-
-      <div class="bg-white/60 backdrop-blur-sm border border-rose/20 rounded-2xl px-6 py-4 mb-8 inline-block">
-        <p class="text-[11px] text-muted uppercase tracking-widest mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-        <p id="guest-name" class="font-serif text-2xl text-charcoal font-medium">Tamu Undangan</p>
+      <div class="bg-white/75 border border-rose/15 rounded-2xl px-6 py-4 mb-8 inline-block shadow-sm">
+        <p class="text-[10px] text-muted uppercase tracking-widest mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <p id="guest-name" class="font-serif text-xl md:text-2xl text-charcoal font-medium">Tamu Undangan</p>
       </div>
 
       <div>
@@ -84,75 +81,102 @@
   </section>
 
   <!-- ==================== KONTEN UTAMA UNDANGAN ==================== -->
-  <main id="main-content" class="hidden w-full">
+  <main id="main-content" class="hidden w-full m-0 p-0">
 
     <!-- 2. HERO EDITORIAL -->
-    <section class="min-h-[90dvh] flex flex-col items-center justify-center text-center px-6 py-20 bg-gradient-to-b from-blush/40 to-ivory">
-      <div class="reveal w-56 h-72 md:w-64 md:h-80 arch-frame overflow-hidden border-2 border-rose/20 shadow-sm mb-8 bg-sand">
-        <img src="photo/IMG_7715.JPG" alt="Meilan & Olwin" class="w-full h-full object-cover object-top" />
-      </div>
-      <p class="reveal text-[11px] md:text-xs uppercase tracking-[0.3em] text-rose mb-2">We Are Getting Married</p>
-      <h2 class="reveal font-serif text-5xl md:text-6xl text-rose">Meilan &amp; Olwin</h2>
-      <p class="reveal text-xs md:text-sm text-muted tracking-widest mt-3">Sabtu, 23 Januari 2027</p>
+    <section
+      id="home"
+      class="w-full m-0 flex flex-col items-center justify-center text-center px-6 pt-10 pb-16 relative overflow-hidden bg-cover bg-top"
+      style="background-image: url('photo/gemini2.webp');"
+    >
+      <div class="absolute inset-0 bg-ivory/55"></div>
+      <img src="photo/aset1.webp" alt="" class="float-flower absolute -top-6 -right-6 w-36 md:w-52 pointer-events-none" />
 
-      <blockquote class="reveal max-w-md mx-auto mt-10 pt-8 border-t border-rose/20 text-xs md:text-sm italic text-muted leading-relaxed">
-        “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”
-        <span class="block not-italic text-[11px] text-rose mt-2 font-medium">— QS. Ar-Rum: 21</span>
-      </blockquote>
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center w-full">
+        <div
+          id="hero-slider"
+          class="reveal w-60 sm:w-72 md:w-80 aspect-[3/4] arch-frame border-4 border-white shadow-xl mb-6 bg-sand"
+        >
+          <img src="photo/IMG_7715.JPG" alt="Meilan & Olwin 1" class="hero-slide active" />
+          <img src="photo/IMG_7808.JPG" alt="Meilan & Olwin 2" class="hero-slide" />
+          <img src="photo/IMG_7792.JPG" alt="Meilan & Olwin 3" class="hero-slide" />
+          <img src="photo/IMG_7771.JPG" alt="Meilan & Olwin 4" class="hero-slide" />
+        </div>
+
+        <p class="reveal text-[11px] md:text-xs uppercase tracking-[0.3em] text-rose mb-2">We Are Getting Married</p>
+        <h2 class="reveal font-serif text-4xl md:text-5xl text-rose">Meilan &amp; Olwin</h2>
+        <p class="reveal text-xs md:text-sm text-muted tracking-widest mt-2">Sabtu, 23 Januari 2027</p>
+
+        <blockquote class="reveal glass-card max-w-md mx-auto mt-8 p-6 rounded-2xl text-xs md:text-sm italic text-muted leading-relaxed relative">
+          <img src="photo/aset5.webp" alt="" class="absolute -top-6 -left-6 w-12 pointer-events-none" />
+          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”
+          <span class="block not-italic text-[11px] text-rose mt-2 font-medium">— QS. Ar-Rum: 21</span>
+        </blockquote>
+      </div>
     </section>
 
     <!-- 3. PROFIL MEMPELAI -->
-    <section class="py-20 px-6 bg-ivory overflow-hidden">
-      <div class="max-w-4xl mx-auto text-center">
+    <section id="mempelai" class="py-16 px-6 overflow-hidden relative">
+      <img src="photo/aset2.webp" alt="" class="float-flower-rev absolute top-4 -left-10 w-40 md:w-56 pointer-events-none" />
+      <img src="photo/aset4.webp" alt="" class="float-flower absolute bottom-4 -right-10 w-40 md:w-56 pointer-events-none" />
+
+      <div class="max-w-4xl mx-auto text-center relative z-10 glass-card rounded-3xl p-8 sm:p-12">
         <p class="reveal text-[11px] uppercase tracking-[0.25em] text-rose mb-2">Bride &amp; Groom</p>
-        <h2 class="reveal font-serif text-4xl md:text-5xl text-rose mb-12">Mempelai</h2>
+        <h2 class="reveal font-serif text-4xl md:text-5xl text-rose mb-10">Mempelai</h2>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-center">
-          <!-- Wanita -->
           <div class="reveal-left flex flex-col items-center">
-            <div class="w-44 h-56 arch-frame overflow-hidden border border-rose/25 mb-5 bg-sand">
+            <div class="w-44 sm:w-48 aspect-[3/4] arch-frame overflow-hidden border-4 border-white shadow-lg mb-5 bg-sand relative">
               <img src="photo/meilan.jpeg" alt="Meilan Taguge, S. TP" class="w-full h-full object-cover object-top" />
+              <img src="photo/aset5.webp" alt="" class="absolute -bottom-3 -right-3 w-12 pointer-events-none" />
             </div>
             <h3 class="font-serif text-2xl md:text-3xl text-rose font-medium leading-snug">Meilan Taguge, S. TP</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">Anak pertama dari<br />Bapak Damin Taguge &amp; Ibu Yulin Isa</p>
-            <a href="https://instagram.com" target="_blank" class="mt-3 text-[11px] text-rose border border-rose/30 px-4 py-1 rounded-full hover:bg-rose hover:text-ivory transition">@meilan</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="mt-3 text-[11px] text-rose border border-rose/30 px-4 py-1 rounded-full hover:bg-rose hover:text-ivory transition">@meilan</a>
           </div>
 
           <div class="reveal font-serif text-4xl italic text-rose/60">&amp;</div>
 
-          <!-- Pria -->
           <div class="reveal-right flex flex-col items-center">
-            <div class="w-44 h-56 arch-frame overflow-hidden border border-rose/25 mb-5 bg-sand">
+            <div class="w-44 sm:w-48 aspect-[3/4] arch-frame overflow-hidden border-4 border-white shadow-lg mb-5 bg-sand relative">
               <img src="photo/olwin.jpeg" alt="Olwin Kaida, S. Pd" class="w-full h-full object-cover object-top" />
+              <img src="photo/aset5.webp" alt="" class="absolute -bottom-3 -left-3 w-12 pointer-events-none" />
             </div>
             <h3 class="font-serif text-2xl md:text-3xl text-rose font-medium leading-snug">Olwin Kaida, S. Pd</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">Anak pertama dari<br />Bapak Oman Kaida &amp; Ibu Haina Pade</p>
-            <a href="https://instagram.com" target="_blank" class="mt-3 text-[11px] text-rose border border-rose/30 px-4 py-1 rounded-full hover:bg-rose hover:text-ivory transition">@olwin</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="mt-3 text-[11px] text-rose border border-rose/30 px-4 py-1 rounded-full hover:bg-rose hover:text-ivory transition">@olwin</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 4. COUNTDOWN & DETAIL ACARA -->
-    <section class="py-20 px-6 bg-sand/60 overflow-hidden">
-      <div class="max-w-4xl mx-auto text-center">
+    <section
+      id="acara"
+      class="py-16 px-6 overflow-hidden relative bg-cover bg-center"
+      style="background-image: url('photo/gemini3.webp');"
+    >
+      <div class="absolute inset-0 bg-white/60"></div>
+      <img src="photo/aset3.webp" alt="" class="float-flower absolute -top-8 -right-8 w-40 md:w-52 pointer-events-none" />
+
+      <div class="max-w-4xl mx-auto text-center relative z-10">
         <p class="reveal text-[11px] uppercase tracking-[0.25em] text-rose mb-2">Save The Date</p>
         <h2 class="reveal font-serif text-4xl md:text-5xl text-rose mb-8">Menuju Hari Bahagia</h2>
 
         <div id="countdown" class="reveal grid grid-cols-4 gap-2 sm:gap-4 max-w-md md:max-w-xl mx-auto mb-10">
-          <div class="bg-ivory border border-rose/20 rounded-xl py-3 md:py-5">
+          <div class="glass-card rounded-xl py-3 md:py-5">
             <span id="days" class="block font-serif text-2xl md:text-4xl text-rose">00</span>
             <span class="text-[10px] md:text-xs uppercase tracking-wider text-muted">Hari</span>
           </div>
-          <div class="bg-ivory border border-rose/20 rounded-xl py-3 md:py-5">
+          <div class="glass-card rounded-xl py-3 md:py-5">
             <span id="hours" class="block font-serif text-2xl md:text-4xl text-rose">00</span>
             <span class="text-[10px] md:text-xs uppercase tracking-wider text-muted">Jam</span>
           </div>
-          <div class="bg-ivory border border-rose/20 rounded-xl py-3 md:py-5">
+          <div class="glass-card rounded-xl py-3 md:py-5">
             <span id="minutes" class="block font-serif text-2xl md:text-4xl text-rose">00</span>
             <span class="text-[10px] md:text-xs uppercase tracking-wider text-muted">Menit</span>
           </div>
-          <div class="bg-ivory border border-rose/20 rounded-xl py-3 md:py-5">
+          <div class="glass-card rounded-xl py-3 md:py-5">
             <span id="seconds" class="block font-serif text-2xl md:text-4xl text-rose">00</span>
             <span class="text-[10px] md:text-xs uppercase tracking-wider text-muted">Detik</span>
           </div>
@@ -162,20 +186,22 @@
           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Meilan+%26+Olwin&dates=20270123T030000Z/20270123T150000Z&location=Hotel+Putera+Tunggal&details=Akad+10:00-10:15+WIB+%7C+Resepsi+19:00-22:00+WIB"
           target="_blank"
           rel="noopener noreferrer"
-          class="reveal inline-block mb-12 px-6 py-2.5 rounded-full bg-rose text-ivory text-xs uppercase tracking-widest hover:opacity-90 transition"
+          class="reveal inline-block mb-10 px-6 py-2.5 rounded-full bg-rose text-ivory text-xs uppercase tracking-widest hover:opacity-90 transition shadow-sm"
         >
           Simpan ke Google Calendar
         </a>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="reveal-left bg-ivory border border-rose/20 rounded-2xl p-8 shadow-sm">
+          <div class="reveal-left glass-card rounded-2xl p-8 relative">
+            <img src="photo/aset5.webp" alt="" class="absolute -top-4 -right-4 w-12 pointer-events-none" />
             <h3 class="font-serif text-3xl text-rose mb-2">Akad Nikah</h3>
             <p class="text-xs md:text-sm font-medium">Sabtu, 23 Januari 2027</p>
             <p class="text-xs md:text-sm text-rose mt-1">10:00 – 10:15 WIB</p>
             <p class="text-xs text-muted mt-4">Hotel Putera Tunggal</p>
           </div>
 
-          <div class="reveal-right bg-ivory border border-rose/20 rounded-2xl p-8 shadow-sm">
+          <div class="reveal-right glass-card rounded-2xl p-8 relative">
+            <img src="photo/aset5.webp" alt="" class="absolute -top-4 -left-4 w-12 pointer-events-none" />
             <h3 class="font-serif text-3xl text-rose mb-2">Resepsi</h3>
             <p class="text-xs md:text-sm font-medium">Sabtu, 23 Januari 2027</p>
             <p class="text-xs md:text-sm text-rose mt-1">19:00 – 22:00 WIB</p>
@@ -194,26 +220,28 @@
     </section>
 
     <!-- 5. LOVE STORY TIMELINE -->
-    <section class="py-20 px-6 bg-ivory overflow-hidden">
-      <div class="max-w-2xl mx-auto text-center">
-        <p class="reveal text-[11px] uppercase tracking-[0.25em] text-rose mb-2">Our Journey</p>
-        <h2 class="reveal font-serif text-4xl md:text-5xl text-rose mb-12">Kisah Cinta</h2>
+    <section class="py-16 px-6 overflow-hidden relative">
+      <img src="photo/aset1.webp" alt="" class="float-flower absolute -top-10 -left-10 w-40 pointer-events-none" />
 
-        <div class="space-y-8 text-left border-l border-rose/30 pl-6 ml-2">
+      <div class="max-w-2xl mx-auto text-center relative z-10 glass-card rounded-3xl p-8 sm:p-12">
+        <p class="reveal text-[11px] uppercase tracking-[0.25em] text-rose mb-2">Our Journey</p>
+        <h2 class="reveal font-serif text-4xl md:text-5xl text-rose mb-10">Kisah Cinta</h2>
+
+        <div class="space-y-8 text-left border-l-2 border-rose/30 pl-6 ml-2">
           <div class="reveal relative">
-            <span class="w-3 h-3 rounded-full bg-rose absolute -left-[30.5px] top-1.5"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-rose absolute -left-[31.5px] top-1.5"></span>
             <p class="text-[11px] text-rose font-medium tracking-widest uppercase">Pertemuan Pertama</p>
             <h3 class="font-serif text-2xl text-charcoal mt-0.5">Awal Cerita</h3>
             <p class="text-xs md:text-sm text-muted mt-1 leading-relaxed">Sebuah pertemuan sederhana yang tidak disangka menjadi awal dari perjalanan panjang kami bersama.</p>
           </div>
           <div class="reveal relative">
-            <span class="w-3 h-3 rounded-full bg-rose absolute -left-[30.5px] top-1.5"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-rose absolute -left-[31.5px] top-1.5"></span>
             <p class="text-[11px] text-rose font-medium tracking-widest uppercase">Komitmen</p>
             <h3 class="font-serif text-2xl text-charcoal mt-0.5">Lamaran</h3>
             <p class="text-xs md:text-sm text-muted mt-1 leading-relaxed">Atas restu kedua orang tua dan keluarga besar, kami memantapkan langkah untuk saling mengikat janji.</p>
           </div>
           <div class="reveal relative">
-            <span class="w-3 h-3 rounded-full bg-rose absolute -left-[30.5px] top-1.5"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-rose absolute -left-[31.5px] top-1.5"></span>
             <p class="text-[11px] text-rose font-medium tracking-widest uppercase">23 Januari 2027</p>
             <h3 class="font-serif text-2xl text-charcoal mt-0.5">Menuju Pernikahan</h3>
             <p class="text-xs md:text-sm text-muted mt-1 leading-relaxed">Hari yang kami nantikan untuk memulai babak baru kehidupan sebagai pasangan suami istri.</p>
@@ -222,27 +250,50 @@
       </div>
     </section>
 
-    <!-- 6. GALERI FOTO -->
-    <section class="py-20 px-6 bg-sand/50 overflow-hidden">
-      <div class="max-w-4xl mx-auto text-center">
-        <p class="reveal text-[11px] uppercase tracking-[0.25em] text-rose mb-2">Captured Moments</p>
-        <h2 class="reveal font-serif text-4xl md:text-5xl text-rose mb-10">Galeri</h2>
+    <!-- 6. GALERI FOTO (SLIDESHOW + THUMBNAIL STRIP) -->
+    <section id="galeri" class="py-16 px-6 overflow-hidden relative">
+      <img src="photo/aset2.webp" alt="" class="float-flower-rev absolute top-4 -right-10 w-40 pointer-events-none" />
 
-        <div class="reveal grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          <img onclick="openLightbox(this.src)" src="photo/IMG_7808.JPG" alt="Meilan & Olwin 1" class="w-full h-56 md:h-72 object-cover object-top rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm" />
-          <img onclick="openLightbox(this.src)" src="photo/IMG_7792.JPG" alt="Meilan & Olwin 2" class="w-full h-56 md:h-72 object-cover object-center rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm" />
-          <img onclick="openLightbox(this.src)" src="photo/IMG_7771.JPG" alt="Meilan & Olwin 3" class="w-full h-56 md:h-72 object-cover object-center rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm" />
-          <img onclick="openLightbox(this.src)" src="photo/IMG_7750.JPG" alt="Meilan & Olwin 4" class="w-full h-56 md:h-72 object-cover object-center rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm" />
-          <img onclick="openLightbox(this.src)" src="photo/IMG_7723.JPG" alt="Meilan & Olwin 5" class="w-full h-56 md:h-72 object-cover object-center rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm" />
-          <img onclick="openLightbox(this.src)" src="photo/16R IMG_7774.JPG" alt="Meilan & Olwin 6" class="w-full h-56 md:h-72 object-cover object-center rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm" />
-          <img onclick="openLightbox(this.src)" src="photo/16R IMG_7781.JPG" alt="Meilan & Olwin 7" class="col-span-2 md:col-span-3 w-full h-56 md:h-80 object-cover object-center rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm" />
+      <div class="max-w-3xl mx-auto text-center relative z-10">
+        <p class="reveal text-[11px] uppercase tracking-[0.25em] text-rose mb-2">Captured Moments</p>
+        <h2 class="reveal font-serif text-4xl md:text-5xl text-rose mb-8">Galeri</h2>
+
+        <div class="reveal glass-card rounded-3xl p-2.5 sm:p-3.5 shadow-xl relative">
+          <img src="photo/aset5.webp" alt="" class="absolute -top-5 -left-5 w-14 z-20 pointer-events-none" />
+
+          <!-- Foto Utama Slideshow -->
+          <div
+            id="gallery-main"
+            class="aspect-[4/5] sm:aspect-[4/3] md:aspect-[16/10] rounded-2xl bg-sand mb-3"
+          >
+            <img onclick="openLightbox(this.src)" src="photo/IMG_7808.JPG" alt="Meilan & Olwin 1" class="gallery-main-slide active cursor-pointer" />
+            <img onclick="openLightbox(this.src)" src="photo/IMG_7792.JPG" alt="Meilan & Olwin 2" class="gallery-main-slide cursor-pointer" />
+            <img onclick="openLightbox(this.src)" src="photo/IMG_7771.JPG" alt="Meilan & Olwin 3" class="gallery-main-slide cursor-pointer" />
+            <img onclick="openLightbox(this.src)" src="photo/IMG_7750.JPG" alt="Meilan & Olwin 4" class="gallery-main-slide cursor-pointer" />
+            <img onclick="openLightbox(this.src)" src="photo/IMG_7723.JPG" alt="Meilan & Olwin 5" class="gallery-main-slide cursor-pointer" />
+            <img onclick="openLightbox(this.src)" src="photo/16R IMG_7774.JPG" alt="Meilan & Olwin 6" class="gallery-main-slide cursor-pointer" />
+            <img onclick="openLightbox(this.src)" src="photo/16R IMG_7781.JPG" alt="Meilan & Olwin 7" class="gallery-main-slide cursor-pointer" />
+          </div>
+
+          <!-- Barisan Thumbnail Horizontal -->
+          <div id="gallery-thumbs" class="justify-start sm:justify-center">
+            <img src="photo/IMG_7808.JPG" alt="Thumb 1" class="gallery-thumb active" />
+            <img src="photo/IMG_7792.JPG" alt="Thumb 2" class="gallery-thumb" />
+            <img src="photo/IMG_7771.JPG" alt="Thumb 3" class="gallery-thumb" />
+            <img src="photo/IMG_7750.JPG" alt="Thumb 4" class="gallery-thumb" />
+            <img src="photo/IMG_7723.JPG" alt="Thumb 5" class="gallery-thumb" />
+            <img src="photo/16R IMG_7774.JPG" alt="Thumb 6" class="gallery-thumb" />
+            <img src="photo/16R IMG_7781.JPG" alt="Thumb 7" class="gallery-thumb" />
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 7. AMPLOP DIGITAL / WEDDING GIFT -->
-    <section class="py-20 px-6 bg-ivory overflow-hidden">
-      <div class="max-w-2xl mx-auto text-center">
+    <section id="gift" class="py-16 px-6 overflow-hidden relative">
+      <img src="photo/aset4.webp" alt="" class="float-flower absolute top-4 -left-10 w-40 pointer-events-none" />
+
+      <div class="max-w-2xl mx-auto text-center relative z-10">
         <p class="reveal text-[11px] uppercase tracking-[0.25em] text-rose mb-2">Wedding Gift</p>
         <h2 class="reveal font-serif text-4xl md:text-5xl text-rose mb-3">Tanda Kasih</h2>
         <p class="reveal text-xs md:text-sm text-muted max-w-md mx-auto mb-10">
@@ -250,7 +301,8 @@
         </p>
 
         <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="border border-rose/20 bg-sand/40 rounded-2xl p-6">
+          <div class="glass-card rounded-2xl p-6 relative">
+            <img src="photo/aset5.webp" alt="" class="absolute -top-4 -right-4 w-11 pointer-events-none" />
             <p class="text-xs font-semibold tracking-widest text-rose">BANK BCA</p>
             <p id="rek-1" class="font-serif text-2xl text-charcoal mt-2">1234567890</p>
             <p class="text-xs text-muted mt-1 mb-4">a.n. Meilan Taguge</p>
@@ -258,7 +310,8 @@
               Salin Nomor
             </button>
           </div>
-          <div class="border border-rose/20 bg-sand/40 rounded-2xl p-6">
+          <div class="glass-card rounded-2xl p-6 relative">
+            <img src="photo/aset5.webp" alt="" class="absolute -top-4 -left-4 w-11 pointer-events-none" />
             <p class="text-xs font-semibold tracking-widest text-rose">BANK MANDIRI</p>
             <p id="rek-2" class="font-serif text-2xl text-charcoal mt-2">0987654321</p>
             <p class="text-xs text-muted mt-1 mb-4">a.n. Olwin Kaida</p>
@@ -271,14 +324,17 @@
     </section>
 
     <!-- 8. RSVP & BUKU TAMU -->
-    <section class="py-20 px-6 bg-sand/60 overflow-hidden">
-      <div class="max-w-xl mx-auto">
+    <section id="rsvp" class="py-16 px-6 overflow-hidden relative">
+      <img src="photo/aset3.webp" alt="" class="float-flower-rev absolute -bottom-10 -left-10 w-40 pointer-events-none" />
+
+      <div class="max-w-xl mx-auto relative z-10">
         <div class="reveal text-center mb-10">
           <p class="text-[11px] uppercase tracking-[0.25em] text-rose mb-2">RSVP &amp; Wishes</p>
           <h2 class="font-serif text-4xl md:text-5xl text-rose">Ucapan &amp; Kehadiran</h2>
         </div>
 
-        <form onsubmit="submitWish(event)" class="reveal bg-ivory border border-rose/20 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
+        <form onsubmit="submitWish(event)" class="reveal glass-card rounded-2xl p-6 md:p-8 space-y-4 relative">
+          <img src="photo/aset5.webp" alt="" class="absolute -top-4 -right-4 w-12 pointer-events-none" />
           <input id="wish-name" type="text" required placeholder="Nama Anda" class="w-full px-4 py-2.5 text-xs md:text-sm rounded-xl border border-rose/25 bg-white/80 focus:outline-none focus:border-rose" />
           <select id="wish-status" class="w-full px-4 py-2.5 text-xs md:text-sm rounded-xl border border-rose/25 bg-white/80 focus:outline-none focus:border-rose">
             <option value="Hadir">Hadir</option>
@@ -295,57 +351,39 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="py-12 px-6 text-center bg-blush/50">
+    <!-- FOOTER (MENEMPEL PENUH KE DASAR LAYAR) -->
+    <footer class="pt-12 pb-28 px-6 text-center bg-blush/90 w-full relative">
       <p class="text-xs text-muted mb-2">Terima kasih atas doa dan kehadiran Anda</p>
       <p class="font-serif text-3xl text-rose">Meilan &amp; Olwin</p>
       <p class="text-[11px] tracking-widest text-muted mt-1 mb-6">23 . 01 . 2027</p>
 
-      <!-- Credit & Social Media Links -->
       <div class="border-t border-rose/15 pt-5 max-w-xs mx-auto">
         <p class="text-[10px] uppercase tracking-widest text-muted/80 mb-3">copyright by NaoMe</p>
         <div class="flex items-center justify-center gap-4">
-          <!-- Instagram -->
-          <a
-            href="https://www.instagram.com/aakbarmaku/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Instagram"
-            class="w-9 h-9 rounded-full border border-rose/30 text-rose flex items-center justify-center hover:bg-rose hover:text-ivory transition"
-          >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
+          <a href="https://www.instagram.com/aakbarmaku/" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-9 h-9 rounded-full border border-rose/30 text-rose flex items-center justify-center hover:bg-rose hover:text-ivory transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           </a>
-
-          <!-- YouTube -->
-          <a
-            href="https://www.youtube.com/@NaooNooMee"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="YouTube"
-            class="w-9 h-9 rounded-full border border-rose/30 text-rose flex items-center justify-center hover:bg-rose hover:text-ivory transition"
-          >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
+          <a href="https://www.youtube.com/@NaooNooMee" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-9 h-9 rounded-full border border-rose/30 text-rose flex items-center justify-center hover:bg-rose hover:text-ivory transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
-
-          <!-- TikTok -->
-          <a
-            href="https://www.tiktok.com/@akbaarss"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="TikTok"
-            class="w-9 h-9 rounded-full border border-rose/30 text-rose flex items-center justify-center hover:bg-rose hover:text-ivory transition"
-          >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-            </svg>
+          <a href="https://www.tiktok.com/@akbaarss" target="_blank" rel="noopener noreferrer" title="TikTok" class="w-9 h-9 rounded-full border border-rose/30 text-rose flex items-center justify-center hover:bg-rose hover:text-ivory transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
           </a>
         </div>
       </div>
     </footer>
+
+    <!-- FLOATING GLASS NAVBAR -->
+    <nav
+      aria-label="Navigasi Undangan"
+      class="glass-nav fixed bottom-5 left-1/2 -translate-x-1/2 z-40 rounded-full px-5 py-2.5 flex items-center gap-5 md:gap-7"
+    >
+      <a href="#mempelai" class="text-[11px] font-medium text-rose hover:opacity-70 transition">Mempelai</a>
+      <a href="#acara" class="text-[11px] font-medium text-rose hover:opacity-70 transition">Acara</a>
+      <a href="#galeri" class="text-[11px] font-medium text-rose hover:opacity-70 transition">Galeri</a>
+      <a href="#gift" class="text-[11px] font-medium text-rose hover:opacity-70 transition">Gift</a>
+      <a href="#rsvp" class="text-[11px] font-medium text-rose hover:opacity-70 transition">RSVP</a>
+    </nav>
 
   </main>
 
